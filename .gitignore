@@ -1,2 +1,4 @@
 backup/
 .DS_Store
+# raw tickets: names and working QR codes. Only the encrypted tickets.enc is published.
+票券預約/
