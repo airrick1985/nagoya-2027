@@ -645,6 +645,7 @@ nav.toc .week,.tabbar{display:none}
 .tk-notes{margin:0;padding:12px 14px 12px 30px;border-radius:16px;background:var(--tint);font-size:13.5px;line-height:1.6;display:grid;gap:3px}
 .tk-acts{display:flex;flex-wrap:wrap;gap:8px}
 .tk-act{flex:1 1 150px;display:inline-flex;justify-content:center;align-items:center;gap:6px;border:0;cursor:pointer;text-decoration:none;font:800 14px/1.2 var(--display);padding:13px 14px;border-radius:99px;background:var(--sky-soft);color:var(--sky-ink);-webkit-tap-highlight-color:transparent}
+.tk-act.main{display:flex;font-size:16px;padding:16px 20px;background:var(--sky);color:var(--on-sky)}
 .tk-act.alt{background:var(--tint);color:var(--ink)}
 .tk-act .ic{width:18px;height:18px}
 .tk-pager{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:8px max(12px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));background:var(--paper);border-top:1px solid var(--line)}
@@ -795,15 +796,15 @@ nav.toc .week,.tabbar{display:none}
     <div class="art"><span class="dno">DAY 3</span>
       <button type="button" class="zoom" data-k="d3" aria-label="放大檢視：吉卜力公園一整天"><img src="images/d3.webp" alt="吉卜力公園一整天" width="800" height="500" loading="lazy" decoding="async"></button></div>
     <div class="day-body">
-      <div class="day-top"><span class="date">2/6 週六</span><h3>吉卜力公園一整天</h3><span class="pill">需預約</span></div>
+      <div class="day-top"><span class="date">2/6 週六</span><h3>吉卜力公園一整天</h3><span class="pill">門票已買</span></div>
       <ol class="tl">
         <li><time>08:00</time><div>步行到名古屋站搭地鐵東山線，藤丘轉 Linimo 到「<a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E6%84%9B%E3%83%BB%E5%9C%B0%E7%90%83%E5%8D%9A%E8%A8%98%E5%BF%B5%E5%85%AC%E5%9C%92" target="_blank" rel="noopener">愛・地球博記念公園</a>」，約 50–70 分。</div></li>
-        <li><time>10:00</time><div>依門票入場時段進「<a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E3%82%B8%E3%83%96%E3%83%AA%E3%81%AE%E5%A4%A7%E5%80%89%E5%BA%AB" target="_blank" rel="noopener">吉卜力大倉庫</a>」，室內區域最適合冬天。<div class="pics"><figure class="pic"><button type="button" class="zoom" data-k="s_warehouse" aria-label="放大檢視：吉卜力大倉庫"><img src="images/s_warehouse.webp" alt="吉卜力大倉庫" width="800" height="500" loading="lazy" decoding="async"></button><figcaption>吉卜力大倉庫</figcaption></figure></div></div></li>
+        <li><time>10:00</time><div>進「<a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E3%82%B8%E3%83%96%E3%83%AA%E3%81%AE%E5%A4%A7%E5%80%89%E5%BA%AB" target="_blank" rel="noopener">吉卜力大倉庫</a>」，室內區域最適合冬天。門票指定 10:00 入場，不能提早，最晚 11:00 前要進去；4 人一起入園，代表人帶護照。 <button type="button" class="tk-link" data-tickets="ghibli" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-ticket"/></svg>吉卜力門票</button><div class="pics"><figure class="pic"><button type="button" class="zoom" data-k="s_warehouse" aria-label="放大檢視：吉卜力大倉庫"><img src="images/s_warehouse.webp" alt="吉卜力大倉庫" width="800" height="500" loading="lazy" decoding="async"></button><figcaption>吉卜力大倉庫</figcaption></figure></div></div></li>
         <li class="meal"><time>12:30</time><div>園內午餐（大倉庫內餐廳），週六人多，提早排或錯開。</div></li>
-        <li><time>14:00</time><div>依票種逛其他區域，室外偏冷，孩子備手套。</div></li>
+        <li><time>14:00</time><div>逛其他 4 區，門票全部可進，最晚 16:30 前入場。室外偏冷，孩子備手套。</div></li>
         <li class="meal"><time>18:00</time><div><span class="must">必吃</span><b><a class="dish" href="#food" data-food="f_tebasaki" aria-haspopup="dialog">手羽先（名古屋炸雞翅）</a></b> <a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E4%B8%96%E7%95%8C%E3%81%AE%E5%B1%B1%E3%81%A1%E3%82%83%E3%82%93%20%E5%90%8D%E9%A7%85" target="_blank" rel="noopener">世界の山ちゃん</a> 名站附近分店。備案：<a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E9%A2%A8%E6%9D%A5%E5%9D%8A%20%E5%90%8D%E5%8F%A4%E5%B1%8B%E9%A7%85" target="_blank" rel="noopener">風来坊</a>。回名古屋站後直接去吃，週六晚人多，早點到。</div></li>
       </ol>
-      <div class="plan-b"><b>備案</b>　沒搶到吉卜力門票：上午 <b><a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E3%83%AA%E3%83%8B%E3%82%A2%E3%83%BB%E9%89%84%E9%81%93%E9%A4%A8" target="_blank" rel="noopener">磁浮・鐵道館</a></b>＋下午 <b><a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E5%90%8D%E5%8F%A4%E5%B1%8B%E6%B8%AF%E6%B0%B4%E6%97%8F%E9%A4%A8" target="_blank" rel="noopener">名古屋港水族館</a></b>；或 <b><a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E7%A7%91%E5%AD%A6%E9%A4%A8" target="_blank" rel="noopener">名古屋市科學館</a></b>（世界級大型天象儀，週一休）＋榮 <a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E3%82%AA%E3%82%A2%E3%82%B7%E3%82%B921" target="_blank" rel="noopener">Oasis 21</a>。<div class="pics"><figure class="pic"><button type="button" class="zoom" data-k="s_maglev" aria-label="放大檢視：磁浮・鐵道館"><img src="images/s_maglev.webp" alt="磁浮・鐵道館" width="800" height="500" loading="lazy" decoding="async"></button><figcaption>磁浮・鐵道館</figcaption></figure><figure class="pic"><button type="button" class="zoom" data-k="s_aquarium" aria-label="放大檢視：名古屋港水族館"><img src="images/s_aquarium.webp" alt="名古屋港水族館" width="800" height="500" loading="lazy" decoding="async"></button><figcaption>名古屋港水族館</figcaption></figure><figure class="pic"><button type="button" class="zoom" data-k="s_science" aria-label="放大檢視：名古屋市科學館"><img src="images/s_science.webp" alt="名古屋市科學館" width="800" height="500" loading="lazy" decoding="async"></button><figcaption>名古屋市科學館</figcaption></figure><figure class="pic"><button type="button" class="zoom" data-k="s_oasis" aria-label="放大檢視：Oasis 21"><img src="images/s_oasis.webp" alt="Oasis 21" width="800" height="500" loading="lazy" decoding="async"></button><figcaption>Oasis 21</figcaption></figure></div></div>
+      <div class="plan-b"><b>備案</b>　臨時去不成吉卜力公園：上午 <b><a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E3%83%AA%E3%83%8B%E3%82%A2%E3%83%BB%E9%89%84%E9%81%93%E9%A4%A8" target="_blank" rel="noopener">磁浮・鐵道館</a></b>＋下午 <b><a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E5%90%8D%E5%8F%A4%E5%B1%8B%E6%B8%AF%E6%B0%B4%E6%97%8F%E9%A4%A8" target="_blank" rel="noopener">名古屋港水族館</a></b>；或 <b><a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E7%A7%91%E5%AD%A6%E9%A4%A8" target="_blank" rel="noopener">名古屋市科學館</a></b>（世界級大型天象儀，週一休）＋榮 <a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E3%82%AA%E3%82%A2%E3%82%B7%E3%82%B921" target="_blank" rel="noopener">Oasis 21</a>。<div class="pics"><figure class="pic"><button type="button" class="zoom" data-k="s_maglev" aria-label="放大檢視：磁浮・鐵道館"><img src="images/s_maglev.webp" alt="磁浮・鐵道館" width="800" height="500" loading="lazy" decoding="async"></button><figcaption>磁浮・鐵道館</figcaption></figure><figure class="pic"><button type="button" class="zoom" data-k="s_aquarium" aria-label="放大檢視：名古屋港水族館"><img src="images/s_aquarium.webp" alt="名古屋港水族館" width="800" height="500" loading="lazy" decoding="async"></button><figcaption>名古屋港水族館</figcaption></figure><figure class="pic"><button type="button" class="zoom" data-k="s_science" aria-label="放大檢視：名古屋市科學館"><img src="images/s_science.webp" alt="名古屋市科學館" width="800" height="500" loading="lazy" decoding="async"></button><figcaption>名古屋市科學館</figcaption></figure><figure class="pic"><button type="button" class="zoom" data-k="s_oasis" aria-label="放大檢視：Oasis 21"><img src="images/s_oasis.webp" alt="Oasis 21" width="800" height="500" loading="lazy" decoding="async"></button><figcaption>Oasis 21</figcaption></figure></div></div>
     </div>
   </article>
 
@@ -1052,7 +1053,7 @@ nav.toc .week,.tabbar{display:none}
       <tr><td>磁浮・鐵道館</td><td class="num">¥1,200</td><td>備案</td></tr>
       <tr><td>名古屋港水族館</td><td class="num">¥2,030</td><td>備案</td></tr>
       <tr><td>ノリタケの森 館內</td><td class="num">¥500</td><td>庭園免費，高中生以下免費，彩繪另計</td></tr>
-      <tr><td>吉卜力公園 大散步券 Premium</td><td class="num">¥7,800</td><td>2/6 週六票價；4–12 歲 ¥3,900，全家 2 大 2 小 ¥23,400。5 區全部可進建築物。2026/12/10 台灣時間 13:00（日本 14:00）開賣</td></tr>
+      <tr><td>吉卜力公園 大散步券 Premium</td><td class="num">¥7,800</td><td>2/6 週六票價；4–12 歲 ¥3,900，全家 2 大 2 小 ¥23,400。5 區全部可進建築物。門票已買</td></tr>
       <tr><td>JR 特急飛驒號 名古屋 ⇄ 高山</td><td class="num">依座席查價</td><td>乘車券＋特急券</td></tr>
       <tr><td>濃飛巴士 高山 ⇄ 白川鄉</td><td class="num">依官方票價</td><td>預約制</td></tr>
       <tr><td>Peach 託運行李</td><td class="num">已含</td><td>每人 1 件、上限 20kg；超過才需加購，出發前線上加購較便宜</td></tr>
@@ -1064,7 +1065,7 @@ nav.toc .week,.tabbar{display:none}
     <label><input type="checkbox" id="c1"><span>預約 2/4 清晨去桃園 T2、2/11 凌晨從 T1 回家的接送</span></label>
     <label><input type="checkbox" id="c2"><span>回程託運每人已含 1 件 20kg，伴手禮估計會超過再加購</span></label>
     <label><input type="checkbox" id="c3"><span>問房東：2/4 能否提早寄放行李、門鎖方式</span></label>
-    <label><input type="checkbox" id="c4"><span>2026/12/10 台灣時間 13:00（日本 14:00）搶吉卜力公園 2/6 門票</span></label>
+    <label><input type="checkbox" id="c11"><span>印出吉卜力公園 2/6 門票當備援，出發時帶代表人護照（門票已買，放在「我的票券」）</span></label>
     <label><input type="checkbox" id="c5"><span>確認 2/5 樂高樂園營業時間（門票已買，放在「我的票券」）</span></label>
     <label><input type="checkbox" id="c6"><span>買名花之里便利商店預售票，查 2/7 點燈與末班接駁</span></label>
     <label><input type="checkbox" id="c7"><span>預訂 JR 飛驒號：2/8 名古屋→高山、2/10 高山→名古屋（13:00–14:00 班次）</span></label>
@@ -1090,7 +1091,7 @@ nav.toc .week,.tabbar{display:none}
       <li><b>行程照片：</b>每日行程提到的景點附上小照片；菜名點一下會跳出美食照片與介紹。美食推薦新增名古屋交趾雞親子丼、鬼まんじゅう。</li>
       <li><b>美食店家連結：</b>美食推薦卡片（以及行程中跳出的美食小卡）裡的店家名稱，點一下開 Google 地圖。</li>
       <li><b>地圖：</b>改用互動地圖，可依日期切換、點標記看官網與 Google 地圖導航。依 OpenStreetMap 校正名花之里、吉卜力公園、高山古街一帶的標記位置。</li>
-      <li><b>我的票券：</b>去程與回程電子機票、餐廳訂位、樂高樂園入場券和客製公仔兌換券收在「我的票券」，依項目分組。點開樂高票券就是放大的 QR code，可以左右滑換下一張；機票會顯示訂位代號並可查看行程單。票券加密保存，每支手機輸入一次密碼。</li>
+      <li><b>我的票券：</b>去程與回程電子機票、餐廳訂位、樂高樂園入場券和客製公仔兌換券、吉卜力公園門票收在「我的票券」，依項目分組。點開樂高票券就是放大的 QR code，可以左右滑換下一張；機票會顯示訂位代號並可查看行程單。票券加密保存，每支手機輸入一次密碼。</li>
       <li><b>手機版：</b>底部改成分頁列（行程、附近、票券、地圖、更多），上方是 2/4–2/10 的日期列，點日期直接跳到那一天。</li>
       <li><b>附近推薦：</b>手機定位後，列出離你最近的景點、餐廳和小吃，附步行時間、今天可能公休的提醒和導航，地圖上也會標出你的位置。出發前可選名古屋站、高山等地點先預覽。</li>
     </ul>
@@ -1333,7 +1334,7 @@ nav.toc .week,.tabbar{display:none}
    ['d2','food','Komeda 珈琲',35.1724,136.8847,'https://www.komeda.co.jp/','Komeda Coffee Nagoya Station','名古屋式早餐'],
    ['d2','spot','LEGOLAND Japan',35.0503,136.8434,'https://www.legoland.jp/','LEGOLAND Japan','青波線金城埠頭站'],
    ['d2','food','山本屋本店',35.1690,136.8838,'https://www.yamamotoyahonten.co.jp/','Yamamotoya Honten Nagoya Station','必吃・味噌燉烏龍麵（2/5 晚餐）'],
-   ['d3','spot','吉卜力公園',35.1736,137.0894,'https://ghibli-park.jp/','Ghibli Park','需預約；地鐵東山線轉 Linimo'],
+   ['d3','spot','吉卜力公園',35.1736,137.0894,'https://ghibli-park.jp/','Ghibli Park','門票已買；地鐵東山線轉 Linimo'],
    ['d3','food','世界の山ちゃん',35.1676,136.8858,'https://www.yamachan.co.jp/','Sekai no Yamachan Meieki','必吃・手羽先（2/6 晚餐）'],
    ['d4','spot','名古屋城',35.1856,136.8991,'https://www.nagoyajo.city.nagoya.jp/','Nagoya Castle','本丸御殿、天守外觀'],
    ['d4','food','金シャチ横丁',35.1830,136.9030,'https://kinshachi-yokocho.jp/','Kinshachi Yokocho','城門口美食街（2/7 午餐）'],
@@ -1967,10 +1968,10 @@ nav.toc .week,.tabbar{display:none}
   }
 
   // --- one ticket, ready to show at the gate ---
-  function link(l){
+  function link(l,main){
     var tel=/^tel:\+?\d+$/.test(l[1]);
     if(!tel&&!/^https:\/\//.test(l[1])) return '';
-    return '<a class="tk-act" href="'+esc(l[1])+'"'+(tel?'':' target="_blank" rel="noopener"')+'>'+esc(l[0])+'</a>';
+    return '<a class="tk-act'+(main===true?' main':'')+'" href="'+esc(l[1])+'"'+(tel?'':' target="_blank" rel="noopener"')+'>'+esc(l[0])+'</a>';
   }
   function one(){
     var it=seq[pos], c=cat(it.cat), u=!!used[it.id], h;
@@ -1985,7 +1986,7 @@ nav.toc .week,.tabbar{display:none}
         (it.show.lines||[]).map(function(l){ return /^[A-Z0-9]{5,8}$/.test(l)?'<span class="ref">'+esc(l)+'</span>':'<span class="ln" lang="ja">'+esc(l)+'</span>'; }).join('')+(it.show.note?'<span class="more">'+esc(it.show.note)+'</span>':'')+
         (it.show.say?'<span class="say">可以這樣說<b lang="ja">'+esc(it.show.say)+'</b></span>':'')+(u?'<span class="tk-stamp">已使用</span>':'')+'</div>';
     }
-    h+='<div class="tk-info">'+(it.hint?'<p class="tk-hint">'+esc(it.hint)+'</p>':'');
+    h+='<div class="tk-info">'+(it.open?link(it.open,true):'')+(it.hint?'<p class="tk-hint">'+esc(it.hint)+'</p>':'');
     if(it.place||(it.fields&&it.fields.length)){
       h+='<dl class="tk-fields">'+(it.place?'<dt>地點</dt><dd>'+esc(it.place)+'</dd>':'')+(it.fields||[]).map(function(f){ return '<dt>'+esc(f[0])+'</dt><dd>'+esc(f[1])+'</dd>'; }).join('')+'</dl>';
     }
