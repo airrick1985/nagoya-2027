@@ -17,7 +17,8 @@
   <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 20V5M3 16h18v4M21 16v-2.5a3.5 3.5 0 0 0-3.5-3.5H11v6"/><circle cx="7" cy="12" r="2"/></symbol>
   <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3 12h18a9 8 0 0 1-18 0zM8 8.5c0-1.6 1.2-2 1.2-3.6M12 8.5c0-1.6 1.2-2 1.2-3.6M16 8.5c0-1.6 1.2-2 1.2-3.6"/></symbol>
   <symbol id="i-umbrella" viewBox="0 0 24 24"><path d="M22 12a10 10 0 0 0-20 0zM12 12v7a2 2 0 0 0 4 0M12 2v1"/></symbol>
-  <symbol id="i-gift" viewBox="0 0 24 24"><path d="M4.5 11h15v9h-15zM3 7h18v4H3zM12 7v13M12 7C10.5 3 6.2 3.4 7.5 6c.7 1.3 4.5 1 4.5 1zM12 7c1.5-4 5.8-3.6 4.5-1-.7 1.3-4.5 1-4.5 1z"/></symbol>
+  <symbol id="i-guide" viewBox="0 0 24 24"><path d="M3 5.5c2.8-1.4 5.8-1.4 9 .6 3.2-2 6.2-2 9-.6V19c-2.8-1.4-5.8-1.4-9 .6-3.2-2-6.2-2-9-.6zM12 6.1v13.5"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><path d="M4.5 11h15v9h-15zM3 7h18v4H3zM12 7v13M12 7C10.5 3 6.2 3.4 7.5 6c.7 1.3 4.5 1 4.5 1zM12 7c1.5-4 5.8-3.6 4.5-1-.7 1.3-4.5 1-4.5 1z"/></symbol>
   <symbol id="i-train" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14M12 3v7M8.5 21 10 17M15.5 21 14 17M9 13.5h.01M15 13.5h.01"/></symbol>
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
@@ -268,6 +269,26 @@ ol.tl li.ride::before{background:var(--sky);border-color:var(--sky)}
 .tt a::after{content:" ↗"}
 .tt a:hover{background:var(--sky);color:var(--on-sky)}
 td .tt{margin-top:0}
+/* 網友攻略: one card per sight; tips summarised from the guides linked under them */
+.guides{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:18px;align-items:start}
+.gcard{--dc-ink:color-mix(in srgb,var(--dc) 78%,var(--ink));--dc-soft:color-mix(in srgb,var(--dc) 11%,var(--paper));background:var(--paper);border-radius:22px;padding:18px 20px 20px;box-shadow:var(--shadow);border-top:6px solid var(--dc);display:grid;gap:12px;min-width:0;scroll-margin-top:130px}
+.g-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.g-day{font:900 12.5px/1 var(--display);color:#fff;background:var(--dc);padding:7px 11px;border-radius:99px;font-variant-numeric:tabular-nums}
+.gcard h3{font-size:20px}
+.g-tips{margin:0;padding-left:1.15em;display:grid;gap:7px;font-size:14.5px}
+.g-tips li::marker{color:var(--dc)}
+.g-tips .ref{font:800 11.5px/1 var(--display);color:var(--dc-ink);background:var(--dc-soft);padding:3px 6px;border-radius:6px;white-space:nowrap;vertical-align:1px}
+.g-src{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.g-src a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;align-items:start;padding:9px 12px;border-radius:14px;background:var(--tint);color:inherit;text-decoration:none;transition:background .2s}
+.g-src a:hover{background:var(--dc-soft)}
+.g-src .k{grid-row:span 2;font:900 11.5px/1 var(--display);padding:6px 8px;border-radius:8px;color:var(--on-sky);background:var(--sky);white-space:nowrap;margin-top:1px}
+.g-src .k.yt{color:#fff;background:#d4201b}
+.g-src b{font-size:14px;line-height:1.45}
+.g-src b::after{content:" ↗";color:var(--muted)}
+.g-src small{font-size:12.5px;color:var(--muted)}
+/* chip in the itinerary that jumps to a sight's guide card */
+a.gd{display:inline-block;margin-left:4px;font:800 12.5px/1 var(--display);padding:6px 10px;border-radius:99px;text-decoration:none;white-space:nowrap;vertical-align:1px;background:var(--dc-soft);color:var(--dc-ink);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--dc) 35%,transparent)}
+a.gd:hover{background:var(--dc);color:#fff}
 @media (max-width:440px){ol.tl li{grid-template-columns:1fr;gap:0}}
 /* place names in the itinerary open Google Maps */
 a.gm{color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,var(--dc,var(--sky)) 55%,transparent);border-radius:4px;transition:background .15s,text-decoration-color .15s}
@@ -724,7 +745,7 @@ nav.toc .week,.tabbar{display:none}
 
 <nav class="toc" aria-label="目錄"><div class="in wrap">
   <button type="button" class="toc-tk" data-tickets aria-haspopup="dialog"><svg class="ic"><use href="#i-ticket"/></svg>我的票券</button>
-  <a href="#stays">住宿</a><a href="#itinerary">每日行程</a><a href="#nearby">附近推薦</a><a href="#food">美食推薦</a><a href="#spots">景點備案</a><a href="#gifts">必買伴手禮</a><a href="#map">地圖與連結</a><a href="#transport">交通</a><a href="#ready">預算・待辦</a><a href="#changes">更新紀錄</a>
+  <a href="#stays">住宿</a><a href="#itinerary">每日行程</a><a href="#guides">網友攻略</a><a href="#nearby">附近推薦</a><a href="#food">美食推薦</a><a href="#spots">景點備案</a><a href="#gifts">必買伴手禮</a><a href="#map">地圖與連結</a><a href="#transport">交通</a><a href="#ready">預算・待辦</a><a href="#changes">更新紀錄</a>
 </div>
 <div class="week wrap" aria-label="每日行程">
   <a href="#day1"><b>2/4</b><span>抵達</span></a><a href="#day2"><b>2/5</b><span>樂高</span></a><a href="#day3"><b>2/6</b><span>吉卜力</span></a><a href="#day4"><b>2/7</b><span>鈴鹿</span></a><a href="#day5"><b>2/8</b><span>高山</span></a><a href="#day6"><b>2/9</b><span>白川鄉</span></a><a href="#day7"><b>2/10</b><span>返程</span></a>
@@ -777,11 +798,11 @@ nav.toc .week,.tabbar{display:none}
         <li class="ride"><time>12:37</time><div><span class="leg">名鐵 μ-SKY</span><b>12:37 中部國際機場 → 13:06 名鐵名古屋</b>，約 30 分。全車指定席，車資之外每人再加 μ 票 ¥450（小孩同價），在機場站售票機或窗口買。<span class="alt">μ-SKY 約 30 分一班；出關快的話可搭 12:07 → 12:36。不想買 μ 票：12:17 特急 → 12:55，1・2 號車是要 μ 票的指定席，其他車廂直接坐。</span><span class="tt"><a href="https://www.meitetsu.co.jp/train/timetable/index.html" target="_blank" rel="noopener">名鐵時刻表</a><a href="https://www.meitetsu.co.jp/train/ticket_fare/mu/mu_ticket/index.html" target="_blank" rel="noopener">μ 票說明</a><a href="https://www.navitime.co.jp/transfer/searchlist?orvStationName=%E4%B8%AD%E9%83%A8%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF&amp;dnvStationName=%E5%90%8D%E9%89%84%E5%90%8D%E5%8F%A4%E5%B1%8B&amp;month=2027/02&amp;day=04&amp;hour=12&amp;minute=0&amp;basis=1" target="_blank" rel="noopener">其他班次（NAVITIME）</a></span></div></li>
         <li class="meal"><time>13:15</time><div><span class="must">必吃</span><b><a class="dish" href="#food" data-food="f_misokatsu" aria-haspopup="dialog">味噌豬排</a></b> <a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E7%9F%A2%E5%A0%B4%E3%81%A8%E3%82%93%20%E3%82%A8%E3%82%B9%E3%82%AB%E5%BA%97" target="_blank" rel="noopener">矢場とん（名古屋站エスカ地下街店）</a>。備案：同地下街的<a class="dish" href="#food" data-food="f_kishimen" aria-haspopup="dialog">きしめん（碁子麵）</a>或名古屋站內餐廳。14:00 前吃完。</div></li>
         <li><time>14:00</time><div>回民宿放行李（先問房東能否提早寄放）；不行就放名古屋站置物櫃，直接從名古屋站搭地鐵。</div></li>
-        <li class="ride"><time>14:34</time><div><span class="leg">地鐵</span><b>14:34 亀島 → 栄 轉名城線 → 14:47 名古屋城</b>，約 13 分，大人 ¥240、小孩半價。亀島站離民宿步行約 7 分；從名古屋站上車也是東山線，一樣在栄轉名城線。<span class="alt">東山線白天約 5 分一班，不用趕特定班次（14:39、14:44 也可以）。名古屋城站 7 號出口走到東門約 5 分。</span><span class="tt"><a href="https://www.kotsu.city.nagoya.jp/" target="_blank" rel="noopener">名古屋市交通局</a><a href="https://www.navitime.co.jp/transfer/searchlist?orvStationName=%E4%BA%80%E5%B3%B6&amp;dnvStationName=%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%9F%8E&amp;month=2027/02&amp;day=04&amp;hour=14&amp;minute=30&amp;basis=1" target="_blank" rel="noopener">其他班次（NAVITIME）</a></span></div></li>
-        <li><time>14:55</time><div><b><a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%9F%8E" target="_blank" rel="noopener">名古屋城</a></b>：從東門進，先看<a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%9F%8E%20%E6%9C%AC%E4%B8%B8%E5%BE%A1%E6%AE%BF" target="_blank" rel="noopener">本丸御殿</a>（16:00 最後入場，全城 16:30 關門），再看天守外觀、庭園散步。大人 ¥500，中學生以下免費。<div class="pics"><figure class="pic"><button type="button" class="zoom" data-k="s_castle" aria-label="放大檢視：名古屋城"><img src="images/s_castle.webp" alt="名古屋城" width="800" height="500" loading="lazy" decoding="async"></button><figcaption>名古屋城</figcaption></figure><figure class="pic"><button type="button" class="zoom" data-k="s_hommaru" aria-label="放大檢視：本丸御殿"><img src="images/s_hommaru.webp" alt="本丸御殿" width="800" height="500" loading="lazy" decoding="async"></button><figcaption>本丸御殿</figcaption></figure></div></div></li>
+        <li class="ride"><time>14:34</time><div><span class="leg">地鐵</span><b>14:34 亀島 → 栄 轉名城線 → 14:47 名古屋城</b>，約 13 分，大人 ¥240、小孩半價。亀島站離民宿步行約 7 分；從名古屋站上車也是東山線，一樣在栄轉名城線。<span class="alt">東山線白天約 5 分一班，不用趕特定班次（14:39、14:44 也可以）。名古屋城站 7 號出口出站，步行約 5 分到城門，再走約 10 分到本丸御殿。</span><span class="tt"><a href="https://www.kotsu.city.nagoya.jp/" target="_blank" rel="noopener">名古屋市交通局</a><a href="https://www.navitime.co.jp/transfer/searchlist?orvStationName=%E4%BA%80%E5%B3%B6&amp;dnvStationName=%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%9F%8E&amp;month=2027/02&amp;day=04&amp;hour=14&amp;minute=30&amp;basis=1" target="_blank" rel="noopener">其他班次（NAVITIME）</a></span></div></li>
+        <li><time>14:55</time><div><b><a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%9F%8E" target="_blank" rel="noopener">名古屋城</a></b>：進城先直奔<a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%9F%8E%20%E6%9C%AC%E4%B8%B8%E5%BE%A1%E6%AE%BF" target="_blank" rel="noopener">本丸御殿</a>（16:00 最後入場，全城 16:30 關門），再看天守外觀、庭園散步。大人 ¥1,000（2026/10 起調漲），中學生以下免費。<a class="gd" href="#g_castle">網友攻略 ↓</a><div class="pics"><figure class="pic"><button type="button" class="zoom" data-k="s_castle" aria-label="放大檢視：名古屋城"><img src="images/s_castle.webp" alt="名古屋城" width="800" height="500" loading="lazy" decoding="async"></button><figcaption>名古屋城</figcaption></figure><figure class="pic"><button type="button" class="zoom" data-k="s_hommaru" aria-label="放大檢視：本丸御殿"><img src="images/s_hommaru.webp" alt="本丸御殿" width="800" height="500" loading="lazy" decoding="async"></button><figcaption>本丸御殿</figcaption></figure></div></div></li>
         <li class="meal"><time>16:15</time><div><b><a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E9%87%91%E3%82%B7%E3%83%A3%E3%83%81%E6%A8%AA%E4%B8%81" target="_blank" rel="noopener">金シャチ横丁</a></b>（城門口美食街）買 <span class="must">必吃</span> <a class="dish" href="#food" data-food="f_onimanju" aria-haspopup="dialog">鬼まんじゅう</a>或抹茶甜點當點心，別吃太飽，晚上是鰻魚飯。部分店家傍晚就收，以現場為準。<div class="pics"><figure class="pic"><button type="button" class="zoom" data-k="s_kinshachi" aria-label="放大檢視：金シャチ横丁"><img src="images/s_kinshachi.webp" alt="金シャチ横丁" width="800" height="500" loading="lazy" decoding="async"></button><figcaption>金シャチ横丁</figcaption></figure></div></div></li>
         <li class="ride"><time>16:35</time><div><span class="leg">地鐵</span><b>名古屋城 → 栄 轉東山線 → 亀島</b>，約 15 分，¥240。<span class="alt">約 5 分一班，逛完就走。</span><span class="tt"><a href="https://www.kotsu.city.nagoya.jp/" target="_blank" rel="noopener">名古屋市交通局</a><a href="https://www.navitime.co.jp/transfer/searchlist?orvStationName=%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%9F%8E&amp;dnvStationName=%E4%BA%80%E5%B3%B6&amp;month=2027/02&amp;day=04&amp;hour=16&amp;minute=30&amp;basis=1" target="_blank" rel="noopener">其他班次（NAVITIME）</a></span></div></li>
-        <li><time>17:00</time><div><b><a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E3%83%8E%E3%83%AA%E3%82%BF%E3%82%B1%E3%81%AE%E6%A3%AE" target="_blank" rel="noopener">ノリタケの森（則武之森）</a></b>：民宿旁的紅磚老工廠庭園，免費入園，傍晚散步拍照。館內 Noritake 餐具店開到 18:00。盤子彩繪 16:00 停止受理，這次不做（成品要燒製後再寄送）。週一休。<div class="pics"><figure class="pic"><button type="button" class="zoom" data-k="s_noritake" aria-label="放大檢視：ノリタケの森"><img src="images/s_noritake.webp" alt="ノリタケの森" width="800" height="500" loading="lazy" decoding="async"></button><figcaption>ノリタケの森</figcaption></figure></div></div></li>
+        <li><time>17:00</time><div><b><a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E3%83%8E%E3%83%AA%E3%82%BF%E3%82%B1%E3%81%AE%E6%A3%AE" target="_blank" rel="noopener">ノリタケの森（則武之森）</a></b>：民宿旁的紅磚老工廠庭園，免費入園，傍晚散步拍照。館內 Noritake 餐具店開到 18:00。盤子彩繪 16:00 停止受理，這次不做（成品要燒製後再寄送）。週一休。<a class="gd" href="#g_noritake">網友攻略 ↓</a><div class="pics"><figure class="pic"><button type="button" class="zoom" data-k="s_noritake" aria-label="放大檢視：ノリタケの森"><img src="images/s_noritake.webp" alt="ノリタケの森" width="800" height="500" loading="lazy" decoding="async"></button><figcaption>ノリタケの森</figcaption></figure></div></div></li>
         <li><time>17:30</time><div>入住<a class="gm" href="https://www.google.com/maps/search/?api=1&query=2-chome-27-1%20Meieki%2C%20Nishi%20Ward%2C%20Nagoya" target="_blank" rel="noopener">名站二丁目民宿</a>，休息、整理。</div></li>
         <li class="meal"><time>19:00</time><div><span class="must">必吃</span><span class="booked">已預約</span><b><a class="dish" href="#food" data-food="f_hitsumabushi" aria-haspopup="dialog">ひつまぶし（鰻魚飯三吃）</a></b> <b><a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E7%82%AD%E7%84%BC%E3%81%86%E3%81%AA%E5%AF%8C%E5%A3%AB%20%E5%90%8D%E5%8F%A4%E5%B1%8B%E9%A7%85%E5%A4%AA%E9%96%A4%E5%8F%A3%E5%BA%97" target="_blank" rel="noopener">炭焼うな富士 名古屋駅太閤口店</a></b>（名駅三交ビル 1F，名古屋站太閤通口走路約 2 分）。訂 4 位（含 2 位小孩），只訂位、餐點現場點，用餐限 90 分鐘。吃法：先原味、再加蔥與山葵、最後倒高湯做茶泡飯。從民宿走過去約 15–20 分，18:30 出發。改期或取消網路不受理，要打電話給店家 <a href="tel:+81524527088">052-452-7088</a>。回程順路到超商買隔天早餐。 <button type="button" class="tk-link" data-tickets="dining" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-ticket"/></svg>訂位資訊</button></div></li>
       </ol>
@@ -798,7 +819,7 @@ nav.toc .week,.tabbar{display:none}
       <ol class="tl">
         <li class="meal"><time>08:00</time><div>民宿早餐，或到名古屋站附近的 <b><a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E3%82%B3%E3%83%A1%E3%83%80%E7%8F%88%E7%90%B2%E5%BA%97%20%E5%90%8D%E5%8F%A4%E5%B1%8B%E9%A7%85" target="_blank" rel="noopener">Komeda 珈琲</a></b> 吃「<a class="dish" href="#food" data-food="f_morning" aria-haspopup="dialog">早餐 morning</a>」（點飲料附吐司），體驗名古屋早餐文化。</div></li>
         <li class="ride"><time>09:20</time><div><span class="leg">青波線</span><b>09:20 名古屋 → 09:44 <a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E9%87%91%E5%9F%8E%E3%81%B5%E9%A0%AD%E9%A7%85" target="_blank" rel="noopener">金城ふ頭</a></b>，約 24 分。09:00 從民宿出門，青波線（あおなみ線）月台在名古屋站太閤通口那一側。<span class="alt">平日 09:00、09:10、09:30、09:45 也有車，約 10–15 分一班。</span><span class="tt"><a href="https://www.aonamiline.co.jp/train/an01-nagoya/an01-timetable" target="_blank" rel="noopener">青波線時刻表（名古屋站）</a><a href="https://www.navitime.co.jp/transfer/searchlist?orvStationName=%E5%90%8D%E5%8F%A4%E5%B1%8B&amp;dnvStationName=%E9%87%91%E5%9F%8E%E3%81%B5%E9%A0%AD&amp;month=2027/02&amp;day=05&amp;hour=9&amp;minute=15&amp;basis=1" target="_blank" rel="noopener">其他班次（NAVITIME）</a></span></div></li>
-        <li><time>10:00</time><div><a class="gm" href="https://www.google.com/maps/search/?api=1&query=LEGOLAND%20Japan" target="_blank" rel="noopener">LEGOLAND Japan</a> 開園即入，先玩最熱門設施。門票已買好（含 SEA LIFE 的一日套票），另有 2 套客製公仔到園內 Minifigure Market 兌換。 <button type="button" class="tk-link" data-tickets="lego" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-ticket"/></svg>樂高票券</button></div></li>
+        <li><time>10:00</time><div><a class="gm" href="https://www.google.com/maps/search/?api=1&query=LEGOLAND%20Japan" target="_blank" rel="noopener">LEGOLAND Japan</a> 開園即入，先玩最熱門設施。門票已買好（含 SEA LIFE 的一日套票），另有 2 套客製公仔到園內 Minifigure Market 兌換。 <button type="button" class="tk-link" data-tickets="lego" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-ticket"/></svg>樂高票券</button> <a class="gd" href="#g_lego">網友攻略 ↓</a></div></li>
         <li class="meal"><time>12:00</time><div>園內午餐（披薩、炸雞套餐），避開 12:30 高峰。</div></li>
         <li><time>15:30</time><div>視體力加 <a class="gm" href="https://www.google.com/maps/search/?api=1&query=SEA%20LIFE%20Nagoya" target="_blank" rel="noopener">SEA LIFE 名古屋</a>（同區，套票已含）或繼續玩樂高。<div class="pics"><figure class="pic"><button type="button" class="zoom" data-k="s_sealife" aria-label="放大檢視：SEA LIFE 名古屋"><img src="images/s_sealife.webp" alt="SEA LIFE 名古屋" width="800" height="500" loading="lazy" decoding="async"></button><figcaption>SEA LIFE 名古屋</figcaption></figure></div></div></li>
         <li class="ride"><time>17:21</time><div><span class="leg">青波線</span><b>17:21 金城ふ頭 → 17:45 名古屋</b>。樂高 17:00 關園，慢慢走到車站剛好。<span class="alt">其他班次：16:43、17:01、17:31、17:41、17:51。</span><span class="tt"><a href="https://www.aonamiline.co.jp/train/an11-kinjo-futo/an11-timetable" target="_blank" rel="noopener">青波線時刻表（金城ふ頭站）</a><a href="https://www.navitime.co.jp/transfer/searchlist?orvStationName=%E9%87%91%E5%9F%8E%E3%81%B5%E9%A0%AD&amp;dnvStationName=%E5%90%8D%E5%8F%A4%E5%B1%8B&amp;month=2027/02&amp;day=05&amp;hour=17&amp;minute=0&amp;basis=1" target="_blank" rel="noopener">其他班次（NAVITIME）</a></span></div></li>
@@ -816,7 +837,7 @@ nav.toc .week,.tabbar{display:none}
       <div class="day-top"><span class="date">2/6 週六</span><h3>吉卜力公園一整天</h3><span class="pill">門票已買</span></div>
       <ol class="tl">
         <li class="ride"><time>08:22</time><div><span class="leg">地鐵＋Linimo</span><b>08:22 名古屋 → 藤が丘 轉 Linimo → 09:12 <a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E6%84%9B%E3%83%BB%E5%9C%B0%E7%90%83%E5%8D%9A%E8%A8%98%E5%BF%B5%E5%85%AC%E5%9C%92%E9%A7%85" target="_blank" rel="noopener">愛・地球博記念公園</a></b>，約 50 分，大人 ¥710、小孩半價。08:00 從民宿出門，在名古屋站搭東山線，終點藤が丘轉 Linimo。<span class="alt">東山線約 5 分一班、Linimo 約 8 分一班；晚一點搭 08:34 → 09:20 也趕得上 10:00 入場。週六 Linimo 會擠，寧可早到。</span><span class="tt"><a href="https://www.kotsu.city.nagoya.jp/" target="_blank" rel="noopener">名古屋市交通局</a><a href="https://www.linimo.jp/use/2018022217123589.html" target="_blank" rel="noopener">Linimo 時刻表</a><a href="https://www.navitime.co.jp/transfer/searchlist?orvStationName=%E5%90%8D%E5%8F%A4%E5%B1%8B&amp;dnvStationName=%E6%84%9B%E3%83%BB%E5%9C%B0%E7%90%83%E5%8D%9A%E8%A8%98%E5%BF%B5%E5%85%AC%E5%9C%92&amp;month=2027/02&amp;day=06&amp;hour=8&amp;minute=15&amp;basis=1" target="_blank" rel="noopener">其他班次（NAVITIME）</a></span></div></li>
-        <li><time>10:00</time><div>進「<a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E3%82%B8%E3%83%96%E3%83%AA%E3%81%AE%E5%A4%A7%E5%80%89%E5%BA%AB" target="_blank" rel="noopener">吉卜力大倉庫</a>」，室內區域最適合冬天。門票指定 10:00 入場，不能提早，最晚 11:00 前要進去；4 人一起入園，代表人帶護照。 <button type="button" class="tk-link" data-tickets="ghibli" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-ticket"/></svg>吉卜力門票</button><div class="pics"><figure class="pic"><button type="button" class="zoom" data-k="s_warehouse" aria-label="放大檢視：吉卜力大倉庫"><img src="images/s_warehouse.webp" alt="吉卜力大倉庫" width="800" height="500" loading="lazy" decoding="async"></button><figcaption>吉卜力大倉庫</figcaption></figure></div></div></li>
+        <li><time>10:00</time><div>進「<a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E3%82%B8%E3%83%96%E3%83%AA%E3%81%AE%E5%A4%A7%E5%80%89%E5%BA%AB" target="_blank" rel="noopener">吉卜力大倉庫</a>」，室內區域最適合冬天。門票指定 10:00 入場，不能提早，最晚 11:00 前要進去；4 人一起入園，代表人帶護照。 <button type="button" class="tk-link" data-tickets="ghibli" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-ticket"/></svg>吉卜力門票</button> <a class="gd" href="#g_ghibli">網友攻略 ↓</a><div class="pics"><figure class="pic"><button type="button" class="zoom" data-k="s_warehouse" aria-label="放大檢視：吉卜力大倉庫"><img src="images/s_warehouse.webp" alt="吉卜力大倉庫" width="800" height="500" loading="lazy" decoding="async"></button><figcaption>吉卜力大倉庫</figcaption></figure></div></div></li>
         <li class="meal"><time>12:30</time><div>園內午餐（大倉庫內餐廳），週六人多，提早排或錯開。</div></li>
         <li><time>14:00</time><div>逛其他 4 區，門票全部可進，最晚 16:30 前入場。室外偏冷，孩子備手套。</div></li>
         <li class="ride"><time>17:00</time><div><span class="leg">Linimo＋地鐵</span><b>愛・地球博記念公園 → 藤が丘 轉東山線 → 名古屋</b>，約 50 分，¥710。<span class="alt">Linimo 傍晚約 8 分一班；關園時人潮集中，可在園內多待 10–15 分再走。</span><span class="tt"><a href="https://www.linimo.jp/use/2018022217123589.html" target="_blank" rel="noopener">Linimo 時刻表</a><a href="https://www.kotsu.city.nagoya.jp/" target="_blank" rel="noopener">名古屋市交通局</a><a href="https://www.navitime.co.jp/transfer/searchlist?orvStationName=%E6%84%9B%E3%83%BB%E5%9C%B0%E7%90%83%E5%8D%9A%E8%A8%98%E5%BF%B5%E5%85%AC%E5%9C%92&amp;dnvStationName=%E5%90%8D%E5%8F%A4%E5%B1%8B&amp;month=2027/02&amp;day=06&amp;hour=16&amp;minute=50&amp;basis=1" target="_blank" rel="noopener">其他班次（NAVITIME）</a></span></div></li>
@@ -837,13 +858,13 @@ nav.toc .week,.tabbar{display:none}
         <li><time>07:50</time><div>出門，步行到<a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E8%BF%91%E9%89%84%E5%90%8D%E5%8F%A4%E5%B1%8B%E9%A7%85" target="_blank" rel="noopener">近鐵名古屋站</a>約 15–20 分。今天 20:30 後才回民宿，外套、手套、零食一次帶齊；早餐可前一晚在超商買好，或在站內買。</div></li>
         <li class="ride"><time>08:15</time><div><span class="leg">近鐵 急行</span><b>08:15 近鐵名古屋 → 09:12 <a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E7%99%BD%E5%AD%90%E9%A7%85" target="_blank" rel="noopener">白子</a></b>（五十鈴川行，不用轉車），大人 ¥1,000、小孩半價，可刷 IC 卡。<span class="alt">下一班 08:40 → 09:32，接 10:20 的巴士，晚 40 分入園。</span><span class="tt"><a href="https://www.kintetsu.co.jp/tetsudo/zenekijikoku.html" target="_blank" rel="noopener">近鐵時刻表</a><a href="https://www.navitime.co.jp/transfer/searchlist?orvStationName=%E8%BF%91%E9%89%84%E5%90%8D%E5%8F%A4%E5%B1%8B&amp;dnvStationName=%E7%99%BD%E5%AD%90&amp;month=2027/02&amp;day=07&amp;hour=8&amp;minute=10&amp;basis=1" target="_blank" rel="noopener">其他班次（NAVITIME）</a></span></div></li>
         <li class="ride"><time>09:20</time><div><span class="leg bus">三重交通巴士</span><b>09:20 白子站西口 → 09:40 鈴鹿サーキット</b>，03 白子サーキット線，在西口 1 號乘車處上車，¥530、小孩半價。<span class="alt">之後 10:20 → 10:40、11:20 → 11:40，約每小時一班。</span><span class="tt"><a href="https://www.navitime.co.jp/bus/diagram/timelist?departure=00099102&amp;arrival=00100860&amp;line=00024783&amp;date=2027-02-07&amp;hour=9" target="_blank" rel="noopener">巴士時刻（NAVITIME）</a><a href="https://www.suzukacircuit.jp/access_s/train_bus/" target="_blank" rel="noopener">鈴鹿官網交通</a></span></div></li>
-        <li><time>10:00</time><div><b><a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E9%88%B4%E9%B9%BF%E3%82%B5%E3%83%BC%E3%82%AD%E3%83%83%E3%83%88%E3%83%91%E3%83%BC%E3%82%AF" target="_blank" rel="noopener">鈴鹿賽車樂園</a></b>（鈴鹿サーキットパーク）開園：孩子可以自己開小賽車、騎小摩托車，也有給幼兒的遊樂設施，部分設施有身高限制。依官網行事曆 2/7 營業 10:00–17:00。只入園：大人預購 ¥2,200；含設施玩到飽的パークパスポート：大人預購 ¥5,300。小孩票價依年齡，官網預購比現場便宜。<span class="tt"><a href="https://www.suzukacircuit.jp/park/fee/" target="_blank" rel="noopener">票價與營業時間</a></span></div></li>
+        <li><time>10:00</time><div><b><a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E9%88%B4%E9%B9%BF%E3%82%B5%E3%83%BC%E3%82%AD%E3%83%83%E3%83%88%E3%83%91%E3%83%BC%E3%82%AF" target="_blank" rel="noopener">鈴鹿賽車樂園</a></b>（鈴鹿サーキットパーク）開園：孩子可以自己開小賽車、騎小摩托車，也有給幼兒的遊樂設施，部分設施有身高限制。依官網行事曆 2/7 營業 10:00–17:00。只入園：大人預購 ¥2,200；含設施玩到飽的パークパスポート：大人預購 ¥5,300。小孩票價依年齡，官網預購比現場便宜。<a class="gd" href="#g_suzuka">網友攻略 ↓</a><span class="tt"><a href="https://www.suzukacircuit.jp/park/fee/" target="_blank" rel="noopener">票價與營業時間</a></span></div></li>
         <li class="meal"><time>12:00</time><div>園內午餐（餐廳與輕食都有），週日人多，提早吃。</div></li>
         <li class="ride"><time>15:01</time><div><span class="leg bus">三重交通巴士</span><b>15:01 鈴鹿サーキット → 15:25 白子站西口</b>，¥530。14:45 開始往巴士站走。<span class="alt">想早點到名花之里就搭 14:01 → 14:23；下一班 16:01 → 16:25 就太晚了。</span><span class="tt"><a href="https://www.navitime.co.jp/bus/diagram/timelist?departure=00100860&amp;arrival=00099102&amp;line=00024783&amp;date=2027-02-07&amp;hour=14" target="_blank" rel="noopener">巴士時刻（NAVITIME）</a><a href="https://www.suzukacircuit.jp/access_s/train_bus/" target="_blank" rel="noopener">鈴鹿官網交通</a></span></div></li>
         <li class="ride"><time>15:37</time><div><span class="leg">近鐵</span><b>15:37 白子 → 16:40 <a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E8%BF%91%E9%89%84%E9%95%B7%E5%B3%B6%E9%A7%85" target="_blank" rel="noopener">近鐵長島</a></b>，不用轉車，¥680。車程比較久，孩子可以在車上睡。2/7 的急行不停長島（急行臨時停車只到 1/11），所以搭這班直達車。<span class="alt">搭 14:01 巴士的話：14:51 白子 → 桑名轉車 → 15:39 長島。其他轉車選擇：15:11 →（近鐵四日市轉準急）→ 15:52；15:28 →（近鐵富田轉車）→ 16:19。</span><span class="tt"><a href="https://www.kintetsu.co.jp/tetsudo/zenekijikoku.html" target="_blank" rel="noopener">近鐵時刻表</a><a href="https://www.kintetsu.co.jp/railway/Dia/dia_nabana_20261017.html" target="_blank" rel="noopener">長島臨時停車公告</a><a href="https://www.navitime.co.jp/transfer/searchlist?orvStationName=%E7%99%BD%E5%AD%90&amp;dnvStationName=%E8%BF%91%E9%89%84%E9%95%B7%E5%B3%B6&amp;month=2027/02&amp;day=07&amp;hour=15&amp;minute=20&amp;basis=1" target="_blank" rel="noopener">其他班次（NAVITIME）</a></span></div></li>
         <li class="ride"><time>16:55</time><div><span class="leg bus">接駁巴士</span><b>16:55 近鐵長島 → 約 17:05 名花之里</b>，大人 ¥280、小孩 ¥140。週末 15:15–19:55 每 20 分一班。<span class="alt">錯過就搭 17:15。</span><span class="tt"><a href="https://www.sanco.co.jp/shuttle_20261001/" target="_blank" rel="noopener">接駁時刻（三重交通）</a><a href="https://www.nagashima-onsen.co.jp/nabana/access/train02.html" target="_blank" rel="noopener">名花之里交通</a></span></div></li>
         <li class="meal"><time>17:05</time><div>入園，門票含 ¥1,000 園內金券，直接拿來吃晚餐或買點心（園內有餐廳與輕食）。</div></li>
-        <li><time>17:30–19:00</time><div>天黑點燈後走「<a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E3%81%AA%E3%81%B0%E3%81%AA%E3%81%AE%E9%87%8C" target="_blank" rel="noopener">光之隧道</a>」與主燈區，點燈時間隨日落調整。<div class="pics"><figure class="pic"><button type="button" class="zoom" data-k="s_nabana" aria-label="放大檢視：名花之里燈海"><img src="images/s_nabana.webp" alt="名花之里燈海" width="800" height="500" loading="lazy" decoding="async"></button><figcaption>名花之里燈海</figcaption></figure></div></div></li>
+        <li><time>17:30–19:00</time><div>天黑點燈後走「<a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E3%81%AA%E3%81%B0%E3%81%AA%E3%81%AE%E9%87%8C" target="_blank" rel="noopener">光之隧道</a>」與主燈區，點燈時間隨日落調整。<a class="gd" href="#g_nabana">網友攻略 ↓</a><div class="pics"><figure class="pic"><button type="button" class="zoom" data-k="s_nabana" aria-label="放大檢視：名花之里燈海"><img src="images/s_nabana.webp" alt="名花之里燈海" width="800" height="500" loading="lazy" decoding="async"></button><figcaption>名花之里燈海</figcaption></figure></div></div></li>
         <li class="ride"><time>19:15</time><div><span class="leg bus">接駁巴士</span><b>19:15 名花之里 → 約 19:25 近鐵長島</b>，¥280、小孩 ¥140。週日回程排隊的人多，提早到乘車處。<span class="alt">之後 19:35、19:50、20:10、20:30…，末班依當天閉園時間。</span><span class="tt"><a href="https://www.sanco.co.jp/shuttle_20261001/" target="_blank" rel="noopener">接駁時刻（三重交通）</a></span></div></li>
         <li class="ride"><time>19:40</time><div><span class="leg">近鐵</span><b>19:40 近鐵長島 → 20:13 近鐵名古屋</b>，直達，¥490。<span class="alt">這班在蟹江轉急行可 20:02 到。之後還有 19:53 → 20:27、20:08 → 20:42、20:26 → 20:59。不想轉車也可搭名鐵直達巴士到名鐵巴士中心，大人 ¥1,300、小孩 ¥650，末班 21:05 → 21:45。</span><span class="tt"><a href="https://www.kintetsu.co.jp/tetsudo/zenekijikoku.html" target="_blank" rel="noopener">近鐵時刻表</a><a href="https://www.navitime.co.jp/transfer/searchlist?orvStationName=%E8%BF%91%E9%89%84%E9%95%B7%E5%B3%B6&amp;dnvStationName=%E8%BF%91%E9%89%84%E5%90%8D%E5%8F%A4%E5%B1%8B&amp;month=2027/02&amp;day=07&amp;hour=19&amp;minute=20&amp;basis=1" target="_blank" rel="noopener">其他班次（NAVITIME）</a><a href="http://www.meitetsu-bus.co.jp/express/nagashimaonsen/" target="_blank" rel="noopener">名鐵直達巴士</a></span></div></li>
         <li><time>20:35</time><div>回到民宿，洗澡早點睡。行李在 2/6 晚上已經打包好，明早搭 09:39 的飛驒號。</div></li>
@@ -864,7 +885,7 @@ nav.toc .week,.tabbar{display:none}
         <li class="ride"><time>09:39</time><div><span class="leg">JR 特急</span><b>ひだ5號 09:39 名古屋 → 12:14 高山</b>，約 2.5 小時，指定席。1/8 台灣時間 09:00 開賣，用 JR 西日本 e5489 訂（不用取票）。車窗右側沿飛驒川景色好。<span class="alt">特急飛驒號約 1–2 小時一班，錯過或買不到就用 JR 東海時刻表查下一班。</span><span class="tt"><a href="https://railway.jr-central.co.jp/time-schedule/search/index.html" target="_blank" rel="noopener">JR 東海時刻表</a><a href="https://e5489.jr-odekake.net/e5489/ibpc/CBTopMenuPC?LANG=en" target="_blank" rel="noopener">e5489 訂票</a><a href="https://www.jr-odekake.net/railroad/train/hida/" target="_blank" rel="noopener">飛驒號介紹</a></span></div></li>
         <li><time>12:14</time><div>抵達<a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E9%AB%98%E5%B1%B1%E9%A7%85" target="_blank" rel="noopener">高山站</a>，步行 4 分到 <a class="gm" href="https://www.google.com/maps/search/?api=1&query=Mercure%20Hida%20Takayama" target="_blank" rel="noopener">Mercure</a> 寄放行李。</div></li>
         <li class="meal"><time>12:45</time><div><span class="must">必吃</span><b><a class="dish" href="#food" data-food="f_hidagyu" aria-haspopup="dialog">飛驒牛燒肉</a></b> <a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E4%B8%B8%E6%98%8E%20%E9%A3%9B%E9%A8%A8%E9%AB%98%E5%B1%B1%E5%BA%97" target="_blank" rel="noopener">丸明 飛驒高山店</a>（午餐 11:00–15:00，先確認）。備案：<a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E5%91%B3%E8%94%B5%E5%A4%A9%E5%9B%BD%20%E9%AB%98%E5%B1%B1" target="_blank" rel="noopener">味藏天國</a>（另有公休日，先查）或 <b><a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E3%82%84%20%E9%AB%98%E5%B1%B1" target="_blank" rel="noopener">京や</a></b> 的<a class="dish" href="#food" data-food="f_hoba" aria-haspopup="dialog">朴葉味噌飛驒牛</a>。</div></li>
-        <li><time>14:15</time><div><a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E3%81%95%E3%82%93%E3%81%BE%E3%81%A1%E9%80%9A%E3%82%8A%20%E9%AB%98%E5%B1%B1" target="_blank" rel="noopener">三町古街（さんまち）</a>邊走邊吃：<span class="must">必吃</span> <b><a class="dish" href="#food" data-food="f_gyusushi" aria-haspopup="dialog">飛驒牛握壽司</a></b>（<a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E3%81%93%E3%81%A3%E3%81%A6%E7%89%9B%20%E9%AB%98%E5%B1%B1" target="_blank" rel="noopener">こって牛</a>，以仙貝當盤子）、<span class="must">必吃</span> <b><a class="dish" href="#food" data-food="f_mitarashi" aria-haspopup="dialog">御手洗團子</a></b>（高山是醬油口味，不甜）。<div class="pics"><figure class="pic"><button type="button" class="zoom" data-k="s_sanmachi" aria-label="放大檢視：三町古街"><img src="images/s_sanmachi.webp" alt="三町古街" width="800" height="500" loading="lazy" decoding="async"></button><figcaption>三町古街</figcaption></figure></div></div></li>
+        <li><time>14:15</time><div><a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E3%81%95%E3%82%93%E3%81%BE%E3%81%A1%E9%80%9A%E3%82%8A%20%E9%AB%98%E5%B1%B1" target="_blank" rel="noopener">三町古街（さんまち）</a>邊走邊吃：<span class="must">必吃</span> <b><a class="dish" href="#food" data-food="f_gyusushi" aria-haspopup="dialog">飛驒牛握壽司</a></b>（<a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E3%81%93%E3%81%A3%E3%81%A6%E7%89%9B%20%E9%AB%98%E5%B1%B1" target="_blank" rel="noopener">こって牛</a>，以仙貝當盤子）、<span class="must">必吃</span> <b><a class="dish" href="#food" data-food="f_mitarashi" aria-haspopup="dialog">御手洗團子</a></b>（高山是醬油口味，不甜）。<a class="gd" href="#g_takayama">網友攻略 ↓</a><div class="pics"><figure class="pic"><button type="button" class="zoom" data-k="s_sanmachi" aria-label="放大檢視：三町古街"><img src="images/s_sanmachi.webp" alt="三町古街" width="800" height="500" loading="lazy" decoding="async"></button><figcaption>三町古街</figcaption></figure></div></div></li>
         <li><time>15:00</time><div>回 Mercure 辦入住，孩子午休。</div></li>
         <li class="meal"><time>18:00</time><div><b><a class="dish" href="#food" data-food="f_takayamaramen" aria-haspopup="dialog">高山拉麵（中華そば）</a></b>：細捲麵、清醬油湯，小孩接受度高。推薦<a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E3%81%BE%E3%81%95%E3%81%94%E3%81%9D%E3%81%B0%20%E9%AB%98%E5%B1%B1" target="_blank" rel="noopener">まさごそば</a>、<a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E8%B1%86%E5%A4%A9%E7%8B%97%20%E9%AB%98%E5%B1%B1" target="_blank" rel="noopener">豆天狗</a>。備案：飯店附近居酒屋或站前超市熟食。</div></li>
       </ol>
@@ -881,7 +902,7 @@ nav.toc .week,.tabbar{display:none}
       <ol class="tl">
         <li><time>07:45</time><div>早餐，大行李留在房間，輕裝出門。</div></li>
         <li class="ride"><time>09:35</time><div><span class="leg bus">濃飛巴士</span><b>09:35 <a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E6%BF%83%E9%A3%9B%E3%83%90%E3%82%B9%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%20%E9%AB%98%E5%B1%B1" target="_blank" rel="noopener">高山濃飛巴士中心</a> → 10:25 白川鄉</b>，約 50 分，預約制，大人單程 ¥2,900。巴士中心就在 JR 高山站旁，09:15 前到。1/9 開放預約。<span class="alt">不用預約、先到先上的班次：08:50、10:50。</span><span class="tt"><a href="https://www.nouhibus.co.jp/route_bus/shirakawago/" target="_blank" rel="noopener">濃飛白川鄉線時刻表</a><a href="https://japanbusonline.com/en/CourseSearch/11900040002" target="_blank" rel="noopener">預約（Japan Bus Online）</a></span></div></li>
-        <li><time>10:30</time><div><a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E7%99%BD%E5%B7%9D%E9%83%B7%20%E8%8D%BB%E7%94%BA" target="_blank" rel="noopener">荻町</a>散步、合掌造民家（<a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E5%92%8C%E7%94%B0%E5%AE%B6%20%E7%99%BD%E5%B7%9D%E9%83%B7" target="_blank" rel="noopener">和田家</a>）參觀，搭接駁車上<a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E8%8D%BB%E7%94%BA%E5%9F%8E%E8%B7%A1%E5%B1%95%E6%9C%9B%E5%8F%B0" target="_blank" rel="noopener">城山展望台</a>拍全景。<div class="pics"><figure class="pic"><button type="button" class="zoom" data-k="s_wada" aria-label="放大檢視：和田家"><img src="images/s_wada.webp" alt="和田家" width="800" height="500" loading="lazy" decoding="async"></button><figcaption>和田家</figcaption></figure></div></div></li>
+        <li><time>10:30</time><div><a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E7%99%BD%E5%B7%9D%E9%83%B7%20%E8%8D%BB%E7%94%BA" target="_blank" rel="noopener">荻町</a>散步、合掌造民家（<a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E5%92%8C%E7%94%B0%E5%AE%B6%20%E7%99%BD%E5%B7%9D%E9%83%B7" target="_blank" rel="noopener">和田家</a>）參觀，搭接駁車上<a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E8%8D%BB%E7%94%BA%E5%9F%8E%E8%B7%A1%E5%B1%95%E6%9C%9B%E5%8F%B0" target="_blank" rel="noopener">荻町城跡展望台</a>拍全景（冬季接駁車有沒有開、末班幾點，到了先問）。<a class="gd" href="#g_shirakawa">網友攻略 ↓</a><div class="pics"><figure class="pic"><button type="button" class="zoom" data-k="s_wada" aria-label="放大檢視：和田家"><img src="images/s_wada.webp" alt="和田家" width="800" height="500" loading="lazy" decoding="async"></button><figcaption>和田家</figcaption></figure></div></div></li>
         <li class="meal"><time>12:00</time><div>白川鄉午餐：<b><a class="dish" href="#food" data-food="f_hoba" aria-haspopup="dialog">朴葉味噌定食</a></b>或<a class="dish" href="#food" data-food="f_soba" aria-haspopup="dialog">手打蕎麥</a>（推薦「<a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E3%81%84%E3%82%8D%E3%82%8A%20%E7%99%BD%E5%B7%9D%E9%83%B7" target="_blank" rel="noopener">いろり</a>」等合掌造餐廳），<span class="must">必吃</span> 路邊攤的 <b><a class="dish" href="#food" data-food="f_korokke" aria-haspopup="dialog">飛驒牛可樂餅</a></b>，熱騰騰最適合雪地。</div></li>
         <li><time>13:30</time><div>依雪況再逛，買合掌村小物，提早回巴士站。</div></li>
         <li class="ride"><time>15:45</time><div><span class="leg bus">濃飛巴士</span><b>15:45 白川鄉 → 16:35 高山</b>，預約制，¥2,900。15:30 前回到白川鄉巴士站。官方時刻表上這班的營運公司寫的是イルカ交通，訂位時認明 15:45 這班。<span class="alt">不用預約的班次：15:15 → 16:05、16:15 → 17:20。</span><span class="tt"><a href="https://www.nouhibus.co.jp/route_bus/shirakawago/" target="_blank" rel="noopener">濃飛白川鄉線時刻表</a><a href="https://japanbusonline.com/en/CourseSearch/11900040002" target="_blank" rel="noopener">預約（Japan Bus Online）</a></span></div></li>
@@ -899,7 +920,7 @@ nav.toc .week,.tabbar{display:none}
       <div class="day-top"><span class="date">2/10 週三</span><h3>宮川朝市・名古屋採買・晚班機返台</h3><span class="pill">晚班機 22:50</span></div>
       <ol class="tl">
         <li><time>07:30</time><div>飯店早餐。</div></li>
-        <li><time>08:15</time><div><b><a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E5%AE%AE%E5%B7%9D%E6%9C%9D%E5%B8%82" target="_blank" rel="noopener">宮川朝市</a></b>（每日開市到中午）：漬物、蘋果、手作小物，攤販都是在地農家。可順走到<a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E9%99%A3%E5%B1%8B%E5%89%8D%E6%9C%9D%E5%B8%82" target="_blank" rel="noopener">陣屋前朝市</a>。<div class="pics"><figure class="pic"><button type="button" class="zoom" data-k="g_apple" aria-label="放大檢視：宮川朝市"><img src="images/g_apple.webp" alt="宮川朝市" width="800" height="500" loading="lazy" decoding="async"></button><figcaption>宮川朝市</figcaption></figure></div></div></li>
+        <li><time>08:15</time><div><b><a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E5%AE%AE%E5%B7%9D%E6%9C%9D%E5%B8%82" target="_blank" rel="noopener">宮川朝市</a></b>（每日開市到中午）：漬物、蘋果、手作小物，攤販都是在地農家，冬季 8:00 開市。可順走到<a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E9%99%A3%E5%B1%8B%E5%89%8D%E6%9C%9D%E5%B8%82" target="_blank" rel="noopener">陣屋前朝市</a>。今天週三，部分老街店家公休。<a class="gd" href="#g_takayama">網友攻略 ↓</a><div class="pics"><figure class="pic"><button type="button" class="zoom" data-k="g_apple" aria-label="放大檢視：宮川朝市"><img src="images/g_apple.webp" alt="宮川朝市" width="800" height="500" loading="lazy" decoding="async"></button><figcaption>宮川朝市</figcaption></figure></div></div></li>
         <li><time>10:30</time><div>回飯店退房（11:00 前），行李請櫃台代為保管。</div></li>
         <li><time>11:00</time><div><a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E3%81%95%E3%82%93%E3%81%BE%E3%81%A1%E9%80%9A%E3%82%8A%20%E9%AB%98%E5%B1%B1" target="_blank" rel="noopener">三町古街</a>最後採買：さるぼぼ、一位一刀彫、地酒、<a class="dish" href="#food" data-food="f_pudding" aria-haspopup="dialog">高山布丁</a>。<div class="pics"><figure class="pic"><button type="button" class="zoom" data-k="s_sanmachi2" aria-label="放大檢視：三町古街"><img src="images/s_sanmachi2.webp" alt="三町古街" width="800" height="500" loading="lazy" decoding="async"></button><figcaption>三町古街</figcaption></figure></div></div></li>
         <li class="meal"><time>11:45</time><div><span class="must">必吃</span><b><a class="dish" href="#food" data-food="f_takayamaramen" aria-haspopup="dialog">高山拉麵</a></b>（若 2/8 晚上已吃，改<a class="gm" href="https://www.google.com/maps/search/?api=1&query=%E4%B8%B8%E6%98%8E%20%E9%A3%9B%E9%A8%A8%E9%AB%98%E5%B1%B1%E5%BA%97" target="_blank" rel="noopener">丸明</a>二訪或飛驒牛丼）。</div></li>
@@ -914,6 +935,151 @@ nav.toc .week,.tabbar{display:none}
       <div class="plan-b"><b>備案</b>　大雪擔心 JR 誤點：改搭 11:00–12:00 的班次，提早回名古屋，下午改逛 <b>名古屋站周邊</b>或到機場早點吃飯購物。JR 停駛時，可改濃飛／名鐵高速巴士高山→名古屋（約 2.5–3 小時，需預約）。</div>
     </div>
   </article>
+  </div>
+</section>
+
+<section id="guides">
+  <div class="sec-head"><span class="eyebrow">Tips from travellers</span><h2>網友攻略</h2><p>從網友的部落格與 YouTube 影片裡，整理出對我們這趟行程最有用的提醒，句尾數字對應下方連結。連結都在 2026/12/14 確認可以開啟；票價、營業時間以官網為準。Instagram、Facebook 等社群貼文要登入才能確認，這次沒有收錄。</p></div>
+  <div class="guides">
+    <article class="gcard" id="g_castle" style="--dc:var(--c-d1)">
+      <div class="g-top"><span class="g-day">2/4</span><h3>名古屋城・本丸御殿・金シャチ横丁</h3></div>
+      <ul class="g-tips">
+          <li>天守閣因耐震問題關閉，木造重建完成時間未定，現在只能在本丸廣場看外觀和金鯱，重點是本丸御殿。 <span class="ref">1·2·4</span></li>
+          <li>2026/10/1 起門票大人 ¥1,000（舊文章還寫 ¥500），中學生以下免費。 <span class="ref">1·2</span></li>
+          <li>本丸御殿 16:00 最後入場，從城門走過去約 10 分：進城先直奔御殿，金シャチ横丁留到出來再逛。 <span class="ref">1·2·4</span></li>
+          <li>御殿要脫鞋、沒有暖氣也沒有廁所：2 月地板很冰，穿厚襪、先上廁所。禁用閃光燈，不能摸紙門和金屬飾件，逛一圈約 40–50 分。 <span class="ref">1·2·5</span></li>
+          <li>金シャチ横丁分兩區：正門側「義直ゾーン」多數約 17:30 打烊，東門側「宗春ゾーン」開得比較晚；兩區都有公共座位可以吃外帶。 <span class="ref">1·3</span></li>
+      </ul>
+      <ol class="g-src">
+          <li><a href="https://bobbytravel.tw/nagoya-castle/" target="_blank" rel="noopener"><span class="k">1・網站</span><b>【2026名古屋城攻略】天守閣整修到何時？門票、本丸御殿＆金鯱橫丁美食</b><small>波比看世界 · 2026/10</small></a></li>
+          <li><a href="https://jpwalk.net/japan-destinations/nagoya-castle/" target="_blank" rel="noopener"><span class="k">2・網站</span><b>名古屋城這樣玩！門票、金鯱天守閣＋本丸御殿全攻略</b><small>包到位日本包車 · 2026/05 更新</small></a></li>
+          <li><a href="https://aichinow.pref.aichi.jp/tw/columns/detail/180" target="_blank" rel="noopener"><span class="k">3・網站</span><b>暢遊「金鯱橫丁」♪名古屋特色美食・上鏡甜點・伴手禮</b><small>Aichi Now 愛知縣官方觀光網站</small></a></li>
+          <li><a href="https://vocus.cc/article/68d7e6b3fd89780001324a9b" target="_blank" rel="noopener"><span class="k">4・網站</span><b>名古屋城：雖無天守閣，但金碧輝煌的本丸御殿值得一逛！</b><small>淑麗爸的足跡 · 方格子 · 2025</small></a></li>
+          <li><a href="https://www.youtube.com/watch?v=Wlo2Fvk_M88" target="_blank" rel="noopener"><span class="k yt">5・YouTube</span><b>名古屋城・本丸御殿見学｜初めてお城に行ってきました！【2025年1月18日】</b><small>ちからFUN · 日文</small></a></li>
+          <li><a href="https://www.youtube.com/watch?v=RPCXi61Lcco" target="_blank" rel="noopener"><span class="k yt">6・YouTube</span><b>【名古屋観光】金シャチ横丁義直ゾーンで食べ歩き&名古屋城本丸御殿潜入！</b><small>ずいみーもぐもぐチャンネル · 日文</small></a></li>
+      </ol>
+    </article>
+    <article class="gcard" id="g_noritake" style="--dc:var(--c-d1)">
+      <div class="g-top"><span class="g-day">2/4</span><h3>ノリタケの森（則武之森）</h3></div>
+      <ul class="g-tips">
+          <li>庭園和商店免費，只有工藝中心・博物館要門票（大人 ¥500，高中生以下免費）。這次只散步、逛店，不用買票。 <span class="ref">1·2</span></li>
+          <li>看點是 1904 年的紅磚舊工廠和 6 根煙囪紀念碑；冬季燈飾只到 12 月下旬，2 月是平常的樣子。 <span class="ref">2·4</span></li>
+          <li>工藝中心、博物館約 17:00 關，17:00 到只剩戶外和商店。商店時間各網站寫法不同（10:00–18:00 或 11:00–19:00），出發前看官網。 <span class="ref">1·3</span></li>
+          <li>隔壁就是 AEON Mall，上廁所、躲雨、買東西都方便。 <span class="ref">2</span></li>
+          <li>地鐵亀島站 2 號出口走約 5 分，名古屋站走約 15 分。 <span class="ref">1·2</span></li>
+      </ul>
+      <ol class="g-src">
+          <li><a href="https://aichinow.pref.aichi.jp/tw/spots/detail/12/" target="_blank" rel="noopener"><span class="k">1・網站</span><b>ノリタケの森</b><small>Aichi Now 愛知縣官方觀光網站</small></a></li>
+          <li><a href="https://www.jeepe.jp/zh_TW/articles/noritake-garden-nagoya-guide-1859" target="_blank" rel="noopener"><span class="k">2・網站</span><b>則武之森（Noritake Garden）攻略</b><small>JeePe 日本旅遊指南</small></a></li>
+          <li><a href="https://www.nagoya-info.jp/zhtw/spot/detail/172/Noritake%E5%89%87%E6%AD%A6%E6%A3%AE%E6%9E%97" target="_blank" rel="noopener"><span class="k">3・網站</span><b>Noritake的森林（則武森林）</b><small>Visit Nagoya 名古屋官方觀光網站</small></a></li>
+          <li><a href="https://www.youtube.com/watch?v=SOb2J1R-d1E" target="_blank" rel="noopener"><span class="k yt">4・YouTube</span><b>【ノリタケの森】ノリタケ食器の工場跡地を歩く｜赤レンガ棟・6本煙突モニュメント</b><small>ゆったり名古屋散歩 · 2025/02 · 日文</small></a></li>
+          <li><a href="https://www.youtube.com/watch?v=S9ZgcSLVKpQ" target="_blank" rel="noopener"><span class="k yt">5・YouTube</span><b>【愛知観光】ＪＲ名古屋駅から徒歩15分の癒しスポット『ノリタケの森』に初上陸した結果○○</b><small>ちょこっとジャーニー / Just Journey · 日文</small></a></li>
+      </ol>
+    </article>
+    <article class="gcard" id="g_lego" style="--dc:var(--c-d2)">
+      <div class="g-top"><span class="g-day">2/5</span><h3>LEGOLAND Japan＋SEA LIFE 名古屋</h3></div>
+      <ul class="g-tips">
+          <li>冬季平日 10:00–17:00；2027 年 1 月有幾天休園，2/5 不在其中，出發前仍看官方日曆。 <span class="ref">2</span></li>
+          <li>開園先衝身高限制最高、孩子最想玩的設施（例如 Flying NINJAGO 要 125cm），再玩其他。淡季熱門設施幾乎不用排，不一定要買 Skip Pass。 <span class="ref">1·2</span></li>
+          <li>必玩：飛龍雲霄飛車（第一次坐的孩子先試溫和的「飛龍的徒弟」）、潛水艇探險、Lost Kingdom Adventure、駕駛學校。主要適合 2–12 歲。 <span class="ref">1</span></li>
+          <li>不能帶便當和零食進園，水瓶可以；入口有置物櫃（¥400–1,000），推車可自備或租（¥1,000）。 <span class="ref">2</span></li>
+          <li>SEA LIFE 就在樂園對面，約逛 1 小時。園內積木造型的薯條孩子會喜歡。 <span class="ref">1·2</span></li>
+      </ul>
+      <ol class="g-src">
+          <li><a href="https://vivianexplore.tw/legoland-japan/" target="_blank" rel="noopener"><span class="k">1・網站</span><b>【2026樂高樂園】名古屋樂高樂園最新！地圖玩法、門票、快速通關攻略</b><small>vivianexplore · 2026/07</small></a></li>
+          <li><a href="https://watabi.org/articles/legoland-japan-nagoya-guide" target="_blank" rel="noopener"><span class="k">2・網站</span><b>名古屋樂高樂園 2026–27｜門票哪天最便宜？休園日、身高限制與交通</b><small>和旅誌 WaTabi · 2026/10</small></a></li>
+          <li><a href="https://www.youtube.com/watch?v=YFYX6P-5REc" target="_blank" rel="noopener"><span class="k yt">3・YouTube</span><b>名古屋親子遊必去！樂高樂園排隊無壓力～一早玩到關門！從名古屋車站教你怎麼去</b><small>I'm 拼命小姐 PinPin</small></a></li>
+          <li><a href="https://www.youtube.com/watch?v=Q5xx6pc0lXQ" target="_blank" rel="noopener"><span class="k yt">4・YouTube</span><b>【樂高樂園 + 樂高水族館】日本名古屋的樂高積木世界，人潮不多設施溫和適合小小孩！</b><small>Vicky Mommy 玲玲</small></a></li>
+      </ol>
+    </article>
+    <article class="gcard" id="g_ghibli" style="--dc:var(--c-d3)">
+      <div class="g-top"><span class="g-day">2/6</span><h3>吉卜力公園</h3></div>
+      <ul class="g-tips">
+          <li>Premium 大散步券可進 5 區所有室內設施（霍爾的移動城堡、皋月與小梅之家、琪琪麵包店等），不用另買魔女之谷的設施券。 <span class="ref">1·2</span></li>
+          <li>大倉庫一定要照票面時段入場；2025 年 4 月起，Premium 除了大倉庫，其他各區都可以再入場。 <span class="ref">1·2</span></li>
+          <li>琪琪麵包店常大排長龍，魔女之谷商店的玩偶常賣光，想買就早點去。 <span class="ref">1·2</span></li>
+          <li>動動力森林最遠，可搭園內免費接駁巴士；區域之間多半要走 200–600 公尺，穿好走的鞋。 <span class="ref">1</span></li>
+          <li>園區置物櫃有限，大件行李留在名古屋。 <span class="ref">2</span></li>
+      </ul>
+      <ol class="g-src">
+          <li><a href="https://www.funliday.com/posts/ghibli-park-guide/" target="_blank" rel="noopener"><span class="k">1・網站</span><b>2026吉卜力公園攻略｜門票預約、必看亮點與伴手禮推薦完整整理</b><small>Funliday · 2026/09 更新</small></a></li>
+          <li><a href="https://shopee.tw/blog/ghibli-park/" target="_blank" rel="noopener"><span class="k">2・網站</span><b>【2026名古屋吉卜力公園攻略】必看門票、交通＆必玩5大景點！</b><small>蝦皮部落格 · 2026/01 更新</small></a></li>
+          <li><a href="https://www.youtube.com/watch?v=0JQDTvhv68o" target="_blank" rel="noopener"><span class="k yt">3・YouTube</span><b>吉卜力公園 2025｜五大園區一日走透透！如何搶票？流程帶你一次看！</b><small>Philip Wu 菲力•吳</small></a></li>
+          <li><a href="https://www.youtube.com/watch?v=V0RbvGmDEE4" target="_blank" rel="noopener"><span class="k yt">4・YouTube</span><b>超震撼！霍爾的移動城堡100%還原～帶你用大散步券Premium一天玩遍全部五大園區！</b><small>Hi! 安娜Bear</small></a></li>
+          <li><a href="https://www.youtube.com/watch?v=bJeKp-p-OYY" target="_blank" rel="noopener"><span class="k yt">5・YouTube</span><b>吉卜力公園豪華票值得嗎？花2天實測！五大園區完整攻略</b><small>捏ToGo</small></a></li>
+      </ol>
+    </article>
+    <article class="gcard" id="g_suzuka" style="--dc:var(--c-d4)">
+      <div class="g-top"><span class="g-day">2/7</span><h3>鈴鹿賽車樂園</h3></div>
+      <ul class="g-tips">
+          <li>入園券只能入園和逛免費展館；預計玩 3–4 項以上收費設施就買パークパスポート。可以只幫孩子買護照、大人買入園券，但要大人陪坐的設施大人也要付費。護照不能退、不能共用。 <span class="ref">1·4</span></li>
+          <li>很多設施有身高限制：搖滾雲霄飛車、GP Racers 要 120cm；卡丁車類要 130cm、小三以上，還要先上網預約；兒童摩托車要會騎沒有輔助輪的腳踏車。以官網為準。 <span class="ref">3</span></li>
+          <li>兄弟姊妹年齡不同時可用「Child Switch」，大人同一次排隊輪流陪不同的孩子。 <span class="ref">3</span></li>
+          <li>建議停留 5–8 小時。1 月平日兒童設施幾乎不用排，週末可能等 30 分左右，2/7 是週日，早點到。 <span class="ref">1·2·3</span></li>
+          <li>2027 年 1/12–21、1/26–29 維修休園，2 月沒有列休園；下雨時部分設施會暫停。 <span class="ref">3</span></li>
+      </ul>
+      <ol class="g-src">
+          <li><a href="https://todolist-japan.com/zh/suzuka-circuit-park-guide/" target="_blank" rel="noopener"><span class="k">1・網站</span><b>鈴鹿賽車場樂園攻略2026｜門票怎麼買？名古屋交通、親子設施與賽道挑戰者預約</b><small>Japan Travel Expert · 2026/08</small></a></li>
+          <li><a href="https://supertaste.tvbs.com.tw/esg/360216" target="_blank" rel="noopener"><span class="k">2・網站</span><b>2026名古屋親子景點必玩！樂高樂園、麵包超人、鈴鹿賽車場亮點開箱</b><small>食尚玩家</small></a></li>
+          <li><a href="https://tabi-plan.jp/suzuka-circuit-with-kids/" target="_blank" rel="noopener"><span class="k">3・網站</span><b>鈴鹿サーキットは子連れで何歳から？0歳から乗れる10機種と年齢別の回り方</b><small>tabi-plan · 2026/11 · 日文</small></a></li>
+          <li><a href="https://suzuka-circuit-guide.com/suzuka-circuit-ticket-guide/" target="_blank" rel="noopener"><span class="k">4・網站</span><b>鈴鹿サーキットはどのチケットを選ぶ？年齢・同行別の判断ガイド</b><small>suzuka-circuit-guide · 2026/11 更新 · 日文</small></a></li>
+          <li><a href="https://www.youtube.com/watch?v=onmiFyE7yQs" target="_blank" rel="noopener"><span class="k yt">5・YouTube</span><b>名古屋出發大約1小時！親子遊必去主題樂園🏁日本鈴鹿賽車場樂園2日1夜之旅</b><small>日本菇菇菇 JAPAN GoGoGo</small></a></li>
+          <li><a href="https://www.youtube.com/watch?v=-yyZ3JN3g5Y" target="_blank" rel="noopener"><span class="k yt">6・YouTube</span><b>【子供向け乗り物遊園地】子連れ鈴鹿サーキット旅行完全ガイド｜雨でも楽しめたよ</b><small>ロサンゼルスでマネーマネーチャンネル · 日文</small></a></li>
+      </ol>
+    </article>
+    <article class="gcard" id="g_nabana" style="--dc:var(--c-d4)">
+      <div class="g-top"><span class="g-day">2/7</span><h3>名花之里燈海</h3></div>
+      <ul class="g-tips">
+          <li>光之隧道約 200 公尺。點燈前就會聚集人潮，亮燈後 20–30 分天色還帶藍，是最好拍的時段；水上燈海「光の大河」約 10 分鐘一輪。 <span class="ref">1·3</span></li>
+          <li>官方建議週末 15:00 前進場、20:00 後離場比較不擠；人最多的點燈前後，可以先待在室內的秋海棠花園（門票已含）。 <span class="ref">1·3</span></li>
+          <li>¥1,000 金券可用在餐飲和伴手禮，不找零；花市、販賣機和升降展望台「Island Fuji」不能用。 <span class="ref">1·2</span></li>
+          <li>天黑後濕冷、水邊風大：洋蔥式穿搭、圍巾、手套、暖暖包。下雨時燈光倒映在水窪上也很漂亮。 <span class="ref">1·2·3</span></li>
+          <li>回長島的接駁巴士末班看當天閉園時間，週日 19:00 後排隊人多，先確認班表。 <span class="ref">1</span></li>
+      </ul>
+      <ol class="g-src">
+          <li><a href="https://watabi.org/articles/nabana-no-sato-illumination-guide" target="_blank" rel="noopener"><span class="k">1・網站</span><b>名花之里冬季點燈：約 200 公尺光之隧道的 LED 燈廊夜景</b><small>和旅誌 WaTabi · 2026/12 更新</small></a></li>
+          <li><a href="https://www.jeepe.jp/zh_TW/articles/nabana-no-sato-mie-guide-1186" target="_blank" rel="noopener"><span class="k">2・網站</span><b>名花之里（なばなの里）攻略</b><small>JeePe 日本旅遊指南</small></a></li>
+          <li><a href="https://www.kankomie.or.jp/report/2130" target="_blank" rel="noopener"><span class="k">3・網站</span><b>なばなの里イルミネーションの裏側へ！雨の日絶景と光のトンネルの見どころ&混雑回避</b><small>観光三重（三重縣官方） · 2025/12 · 日文</small></a></li>
+          <li><a href="https://www.youtube.com/watch?v=pcvv6Ozx6vc" target="_blank" rel="noopener"><span class="k yt">4・YouTube</span><b>美翻！花海點燈一網打盡💐 距離名古屋只要半小時的「名花之里」｜交通方式看這裡</b><small>Nick's Snaps / 旅日週誌</small></a></li>
+          <li><a href="https://www.youtube.com/watch?v=4RI2syHTpQs" target="_blank" rel="noopener"><span class="k yt">5・YouTube</span><b>名古屋的名花之里，日本最有名的夜間燈海！「黃金金字塔」主題燈飾</b><small>峰言風語 · 2024 年主題</small></a></li>
+      </ol>
+    </article>
+    <article class="gcard" id="g_takayama" style="--dc:var(--c-d5)">
+      <div class="g-top"><span class="g-day">2/8・2/10</span><h3>高山老街・宮川朝市</h3></div>
+      <ul class="g-tips">
+          <li>宮川朝市冬季（12–3 月）8:00–12:00，比夏天晚一小時；最好 8:15–9:30 到，10:30 後攤位會變少。 <span class="ref">2·4</span></li>
+          <li>冬天朝市以味噌、漬物、麻糬等保存食品為主，新鮮蔬果較少。 <span class="ref">2</span></li>
+          <li>三町邊走邊吃：飛驒牛握壽司 2 貫約 ¥800 起、醬油口味的糰子、飛驒牛肉包，價格看店頭。 <span class="ref">3·5</span></li>
+          <li>不少店固定週二或週三公休，2/10 是週三，想吃的店先查。 <span class="ref">3</span></li>
+          <li>除雪後路面仍可能結冰、路口積雪水，全家穿防滑防水的鞋。2025 年 2 月有人遇到大風雪巴士停駛，雪天行程留彈性。 <span class="ref">2·3·6</span></li>
+      </ul>
+      <ol class="g-src">
+          <li><a href="https://watabi.org/articles/takayama-guide" target="_blank" rel="noopener"><span class="k">1・網站</span><b>飛驒高山自由行攻略 2027：古街、高山陣屋、飛驒牛、高山祭</b><small>和旅誌 WaTabi · 2026/06</small></a></li>
+          <li><a href="https://todolist-japan.com/zh/miyagawa-morning-market/" target="_blank" rel="noopener"><span class="k">2・網站</span><b>宮川朝市攻略2026｜營業時間、必吃美食、高山站交通與最佳到訪時間</b><small>Japan Travel Expert · 2026/10</small></a></li>
+          <li><a href="https://www.jeepe.jp/zh_TW/articles/takayama-furui-machinami-guide-1170" target="_blank" rel="noopener"><span class="k">3・網站</span><b>高山老街攻略｜三町景點、散步美食與朝市</b><small>JeePe 日本旅遊指南</small></a></li>
+          <li><a href="https://www.kankou-gifu.jp/spot/detail_1241.html" target="_blank" rel="noopener"><span class="k">4・網站</span><b>飛騨高山宮川朝市</b><small>岐阜の旅ガイド（岐阜縣官方） · 日文</small></a></li>
+          <li><a href="https://www.youtube.com/watch?v=rtVyCTde9D4" target="_blank" rel="noopener"><span class="k yt">5・YouTube</span><b>高山小京都吃飛驒牛壽司、炸飛驒牛肉餅！！飛驒高山老街半日遊不走回頭路線規劃</b><small>緹雅瑪 美食旅遊趣</small></a></li>
+          <li><a href="https://www.youtube.com/watch?v=Z-TNwADAIhA" target="_blank" rel="noopener"><span class="k yt">6・YouTube</span><b>岐阜縣高山老街❄️白雪中的飛驒小京都｜高山街景和朝市、飛驒牛！大風雪巴士被迫停駛</b><small>Yutung · 2025/02</small></a></li>
+          <li><a href="https://www.youtube.com/watch?v=-Vhp6aj8FEI" target="_blank" rel="noopener"><span class="k yt">7・YouTube</span><b>【日本岐阜】早起逛朝市、漫步古街、走進全日唯一的「陣屋」古蹟！高山一日遊</b><small>良婷集趣</small></a></li>
+      </ol>
+    </article>
+    <article class="gcard" id="g_shirakawa" style="--dc:var(--c-d6)">
+      <div class="g-top"><span class="g-day">2/9</span><h3>白川鄉合掌村</h3></div>
+      <ul class="g-tips">
+          <li>拍全景的是「荻町城跡展望台」：搭接駁車約 10 分（車資各網站寫法不一），走路 20–30 分是窄上坡，冬天會結冰。要在餐廳消費才能上的「城山天守閣展望台」是另一個地方。 <span class="ref">2·3</span></li>
+          <li>岐阜縣官方頁寫展望台「冬期は閉鎖」，但不少冬季遊記和影片都有上去：到了先問冬季接駁車有沒有開、末班幾點。15:45 要搭回程巴士，下山不要拖。 <span class="ref">2·3·4</span></li>
+          <li>和田家是荻町最大的合掌造，開放 1–2 樓，9:00–17:00，不收信用卡；門票各網站寫 ¥300–400，以現場為準。 <span class="ref">1·2</span></li>
+          <li>午餐：いろり 10:00–14:00，賣飛驒鄉土定食；燒肉店てんから週二公休，2/9 剛好是週二。 <span class="ref">2</span></li>
+          <li>2 月氣溫約 0 到 -10°C、積雪很深，要羽絨外套、手套、防水防滑雪靴。 <span class="ref">1·2·5</span></li>
+      </ul>
+      <ol class="g-src">
+          <li><a href="https://www.funliday.com/posts/shirakawa-2026/" target="_blank" rel="noopener"><span class="k">1・網站</span><b>2026年白川鄉合掌村冬季點燈時間｜10大景點＋交通資訊</b><small>Funliday · 2026/12 更新（展望台一段把兩個展望台混在一起）</small></a></li>
+          <li><a href="https://www.gltjp.com/ja/article/item/20486/" target="_blank" rel="noopener"><span class="k">2・網站</span><b>【白川郷の観光ガイド】日本の原風景と伝統文化を目で見て肌で感じよう</b><small>GOOD LUCK TRIP · 2026/03 · 日文</small></a></li>
+          <li><a href="https://www.kankou-gifu.jp/spot/detail_4861.html" target="_blank" rel="noopener"><span class="k">3・網站</span><b>荻町城跡展望台</b><small>岐阜の旅ガイド（岐阜縣官方） · 日文</small></a></li>
+          <li><a href="https://www.youtube.com/watch?v=jWTc5953YpQ" target="_blank" rel="noopener"><span class="k yt">4・YouTube</span><b>【岐阜白川郷】世界遺産、冬の白川郷の歩き方を紹介！観光費用まとめ／和田家／荻町城展望台</b><small>ゆゆ旅夫婦 / Japan Travel · 日文</small></a></li>
+          <li><a href="https://www.youtube.com/watch?v=SBV1emZ5aYg" target="_blank" rel="noopener"><span class="k yt">5・YouTube</span><b>【豪雪】冬の白川郷を観光したら雪がエグかった</b><small>ぎふたび家族 · 日文</small></a></li>
+      </ol>
+    </article>
   </div>
 </section>
 
@@ -1095,7 +1261,7 @@ nav.toc .week,.tabbar{display:none}
       <tr><td>鈴鹿賽車樂園 入園券／パークパスポート</td><td class="num">¥2,200 / ¥5,300</td><td>2/7；大人官網預購價，小孩依年齡，出發前在官網買</td></tr>
       <tr><td>2/7 近鐵＋巴士＋接駁</td><td class="num">¥3,790／大人</td><td>近鐵 ¥1,000＋¥680＋¥490、三重交通巴士 ¥530×2、接駁 ¥280×2；小孩約半價</td></tr>
       <tr><td>名古屋 ⇄ 名花之里直達巴士</td><td class="num">¥1,300／單程</td><td>備案；小孩 ¥650</td></tr>
-      <tr><td>名古屋城</td><td class="num">¥500</td><td>2/4；中學生以下免費</td></tr>
+      <tr><td>名古屋城</td><td class="num">¥1,000</td><td>2/4；2026/10 起調漲，中學生以下免費</td></tr>
       <tr><td>名鐵 μ 票</td><td class="num">¥450／次</td><td>2/4、2/10 各一次，小孩同價；車資另計</td></tr>
       <tr><td>樂高樂園（線上）</td><td class="num">¥4,900 起</td><td>依日期浮動</td></tr>
       <tr><td>樂高＋SEA LIFE 聯票</td><td class="num">¥5,700 起</td><td></td></tr>
@@ -1129,6 +1295,7 @@ nav.toc .week,.tabbar{display:none}
   <div class="sec-head"><span class="eyebrow">What changed</span><h2>依航班重排的重點</h2></div>
   <div class="changes">
     <ul>
+      <li><b>網友攻略（2026/12/14）：</b>新增「網友攻略」單元，名古屋城、則武之森、樂高、吉卜力、鈴鹿、名花之里、高山老街、白川鄉各整理 5 點網友提醒，附部落格與 YouTube 連結；每日行程的景點旁有按鈕可跳過去。依攻略修正：名古屋城門票 2026/10 起改為 ¥1,000；白川鄉拍全景的是「荻町城跡展望台」。</li>
       <li><b>2/4、2/7 改搭大眾運輸（2026/12/14）：</b>名古屋城移到 2/4 下午，先看城（本丸御殿 16:00 最後入場）再回民宿旁的則武之森；2/7 改成鈴鹿賽車樂園＋名花之里燈海，全程搭近鐵與巴士。每天的行程加上藍底的交通列：建議班次、時間、票價，以及官方時刻表和 NAVITIME 查前後班次的連結；「交通」單元新增每日搭車一覽。</li>
       <li><b>2/4 抵達日：</b>11:10 落地，下午已可安排輕鬆行程。新增名古屋站午餐（味噌豬排）＋民宿旁的ノリタケの森（則武之森），晚餐 19:00 吃鰻魚飯三吃（炭焼うな富士 名古屋駅太閤口店，已預約）；手羽先改到 2/6 晚餐。</li>
       <li><b>2/10 返程日：</b>晚班機 22:50，不必一早離開高山。早上逛宮川朝市、中午吃高山拉麵，約 13:00–14:00 搭 JR 回名古屋，傍晚在名古屋站集中採買伴手禮、吃最後一頓，20:00 前到機場。</li>
@@ -1241,6 +1408,7 @@ nav.toc .week,.tabbar{display:none}
     <div class="more-grid">
       <a href="#top" data-go="top"><span class="mi" style="--ic:var(--c-d1)"><svg class="ic"><use href="#i-plane"/></svg></span>航班總覽</a>
       <a href="#stays" data-go="stays"><span class="mi" style="--ic:var(--c-d4)"><svg class="ic"><use href="#i-bed"/></svg></span>住宿</a>
+      <a href="#guides" data-go="guides"><span class="mi" style="--ic:var(--c-d3)"><svg class="ic"><use href="#i-guide"/></svg></span>網友攻略</a>
       <a href="#food" data-go="food"><span class="mi" style="--ic:var(--c-d2)"><svg class="ic"><use href="#i-bowl"/></svg></span>美食推薦</a>
       <a href="#spots" data-go="spots"><span class="mi" style="--ic:var(--c-d3)"><svg class="ic"><use href="#i-umbrella"/></svg></span>景點備案</a>
       <a href="#gifts" data-go="gifts"><span class="mi" style="--ic:var(--c-d7)"><svg class="ic"><use href="#i-gift"/></svg></span>必買伴手禮</a>
@@ -1402,7 +1570,7 @@ nav.toc .week,.tabbar{display:none}
    ['d5','food','まさごそば',36.1413,137.2575,'','Masago Soba Takayama','高山拉麵（2/8 晚餐）'],
    ['d6','move','高山濃飛巴士中心',36.1404,137.2505,'https://www.nouhibus.co.jp/highwaybus/kanazawa/','Takayama Nohi Bus Center','往白川鄉，約 50 分'],
    ['d6','spot','白川鄉合掌村',36.2575,136.9063,'https://shirakawa-go.gr.jp/','Shirakawa-go','荻町散步、和田家'],
-   ['d6','spot','城山展望台',36.2632,136.9077,'','Shiroyama Viewpoint Shirakawa-go','合掌村全景拍照點'],
+   ['d6','spot','荻町城跡展望台',36.2632,136.9077,'','荻町城跡展望台','合掌村全景拍照點，冬季接駁車現場確認'],
    ['d6','food','京や',36.1463,137.2590,'','Kyoya Takayama','朴葉味噌飛驒牛（2/9 晚餐）'],
    ['d7','spot','宮川朝市',36.1447,137.2579,'https://www.hidatakayama.or.jp/','Miyagawa Morning Market','每日開到中午'],
    ['d7','spot','陣屋前朝市',36.1395,137.2591,'','Jinya-mae Morning Market','與宮川朝市步行約 10 分'],
